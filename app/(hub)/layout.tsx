@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, isHubUser, signOut } from "@/auth";
+import { isDemo } from "@/src/dev/demo";
 
 export const dynamic = "force-dynamic";
 
 export default async function HubLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth();
-  if (!session || !(await isHubUser())) redirect("/login");
+  const demo = isDemo();
+  const session = demo ? null : await auth();
+  if (!demo && (!session || !(await isHubUser()))) redirect("/login");
   return (
     <div className="shell">
       <nav className="top">
@@ -19,6 +21,7 @@ export default async function HubLayout({ children }: { children: React.ReactNod
         <Link href="/runs">Runs</Link>
         <Link href="/voice">Voice</Link>
         <span className="spacer" />
+        {demo ? <span className="badge">demo data</span> : null}
         <form
           action={async () => {
             "use server";

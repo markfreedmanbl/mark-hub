@@ -4,6 +4,7 @@
  */
 import { env } from "@/src/config/env";
 import { log } from "@/src/lib/logger";
+import { isDemo, seedDemo } from "@/src/dev/demo";
 import { createMemoryStore } from "./memory-store";
 import { createNotionStore } from "./notion-store";
 import { getStore, setStore, setStoreFactory } from "./store";
@@ -14,7 +15,9 @@ setStoreFactory(() => {
     return createNotionStore();
   }
   log.warn("Notion not configured; using in-memory store (state is lost on restart)");
-  return createMemoryStore();
+  const mem = createMemoryStore();
+  if (isDemo()) void seedDemo(mem);
+  return mem;
 });
 
 export { getStore, setStore };

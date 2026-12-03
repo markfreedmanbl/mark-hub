@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import { env } from "@/src/config/env";
+import { isDemo } from "@/src/dev/demo";
 
 /**
  * Hub sign-in: Google only, restricted to HUB_ALLOWED_EMAIL. Anyone else is
@@ -33,6 +34,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
 /** Route-handler helper: is the request from Mark's hub session? */
 export async function isHubUser(): Promise<boolean> {
+  if (isDemo()) return true;
   const session = await auth();
   const allowed = env().HUB_ALLOWED_EMAIL?.toLowerCase();
   return !!session?.user?.email && session.user.email.toLowerCase() === allowed;

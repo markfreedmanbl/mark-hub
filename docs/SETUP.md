@@ -197,6 +197,7 @@ An item titled "Claude Code waiting (demo)" should appear in the hub.
 ### Local development
 ```bash
 pnpm dev           # http://localhost:3000; without Notion ids it uses an in-memory store
+HUB_DEMO=1 pnpm dev  # same, plus sample items/rules/log and no sign-in (never active in production)
 pnpm test          # unit + integration tests with fakes
 pnpm typecheck
 ```
