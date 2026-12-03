@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.workflow-data/
+.vercel/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+.DS_Store
+/.swc
+tsconfig.tsbuildinfo

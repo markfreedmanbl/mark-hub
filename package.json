@@ -1,0 +1,45 @@
+{
+  "name": "mark-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal single-user agent system for Mark Freedman: watches Slack, Gmail, Notion, Calendar, Claude Code and Popper; triages, drafts, reminds; never acts externally without explicit approval.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "setup:notion": "tsx scripts/setup-notion.ts",
+    "install:claude-hooks": "tsx scripts/install-claude-hooks.ts",
+    "slack:manifest": "tsx scripts/print-slack-manifest.ts"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.34.0",
+    "@slack/web-api": "^8.5.0",
+    "ai": "^7.0.188",
+    "googleapis": "^190.0.0",
+    "jose": "^6.2.19",
+    "luxon": "^3.7.2",
+    "next": "^16.5.0",
+    "next-auth": "5.0.0-beta.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "workflow": "^5.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "packageManager": "pnpm@10.28.0"
+}
